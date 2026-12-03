@@ -28,6 +28,15 @@ from beamline_bayesian_playground.m4_mirror_scan_simulation.scan_grid import sca
 # ===== Data loading
 
 DATA_DIRECTORY = Path(__file__).parent / "real_data" / "spec_scans"
+SIMULATION_SCANS = {
+    "mocked_bpm_ue48_12_11_26": (
+        DATA_DIRECTORY / "m4s_mirror_ue48_fwhm_12_11_26.dat",
+        "S1Xfw",
+        "S1Yfw",
+    ),
+    "mocked_bpm_u17_09_26": (DATA_DIRECTORY / "m4s_mirror_u17_fwhm_09_26.dat", "S2Xfw", "S2Yfw"),
+    "mocked_bpm_ue48_09_26": (DATA_DIRECTORY / "m4s_mirror_ue48_fwhm_09_26.dat", "S2Xfw", "S2Yfw"),
+}
 
 
 def read_spec_data(path: Path, x_signal: str, y_signal: str) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -201,11 +210,7 @@ class BeamPositionMonitor(StandardReadable):
 
 
 mocked_bpm_ue48_12_11_26 = BeamPositionMonitor(
-    DATA_DIRECTORY / "m4s_mirror_ue48_fwhm_12_11_26.dat", "S1Xfw", "S1Yfw", name="bpm"
+    *SIMULATION_SCANS["mocked_bpm_ue48_12_11_26"], name="bpm"
 )
-mocked_bpm_u17_09_26 = BeamPositionMonitor(
-    DATA_DIRECTORY / "m4s_mirror_u17_fwhm_09_26.dat", "S2Xfw", "S2Yfw", name="bpm"
-)
-mocked_bpm_ue48_09_26 = BeamPositionMonitor(
-    DATA_DIRECTORY / "m4s_mirror_ue48_fwhm_09_26.dat", "S2Xfw", "S2Yfw", name="bpm"
-)
+mocked_bpm_u17_09_26 = BeamPositionMonitor(*SIMULATION_SCANS["mocked_bpm_u17_09_26"], name="bpm")
+mocked_bpm_ue48_09_26 = BeamPositionMonitor(*SIMULATION_SCANS["mocked_bpm_ue48_09_26"], name="bpm")

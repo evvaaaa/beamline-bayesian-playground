@@ -48,6 +48,7 @@ client = [
   "bluesky-adaptive[cpu, queueserver, ax]",
   "torch",
   "plotly",
+  "matplotlib",
   "numpy",
 ]
 
@@ -72,7 +73,7 @@ name = "Eva Lott"
 version_file = "src/beamline_bayesian_playground/_version.py"
 
 [tool.setuptools.package-data]
-beamline_bayesian_playground = ["real_data/**/*.dat"]
+beamline_bayesian_playground = ["real_data/**/*.dat", "m4_mirror_scan_simulation/fonts/*"]
 
 [tool.mypy]
 ignore_missing_imports = true # Ignore missing stubs in imported modules

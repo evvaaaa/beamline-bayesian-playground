@@ -40,9 +40,7 @@ def configure_exploration(client: Client) -> None:
         generator_specs=model_node.generator_specs,
         should_deduplicate=True,
         suggested_experiment_status=model_node.suggested_experiment_status,
-        transition_criteria=[
-            AutoTransitionAfterGen("Explore1", continue_trial_generation=False)
-        ],
+        transition_criteria=[AutoTransitionAfterGen("Explore1", continue_trial_generation=False)],
     )
     explore_nodes = [
         GenerationNode(
